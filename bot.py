@@ -1,14 +1,15 @@
 import discord
 import asyncio
 import threading
+import os
 from flask import Flask, request, jsonify
 
 # ==========================================
 #        APNI VALUES YAHAN DAALO
-BOT_TOKEN     = "MTUwNTU5MzIyNzE4NzcxNjExNg.GqKtQy.yqrbYQxnhDzmvU4sZy7NAHMVulV-ezoT2q0h8A"
-GUILD_ID      = 1482273464948887644
-VC_CHANNEL_ID = 1482273465418518530
-SECRET_KEY    = "MUKAM-SECRET-2026"
+BOT_TOKEN     = os.environ.get("BOT_TOKEN")
+GUILD_ID      = int(os.environ.get("GUILD_ID"))
+VC_CHANNEL_ID = int(os.environ.get("VC_CHANNEL_ID"))
+SECRET_KEY    = os.environ.get("SECRET_KEY")
 # ==========================================
 
 app_flask = Flask(__name__)
