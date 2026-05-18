@@ -4,10 +4,10 @@ import threading
 import os
 from flask import Flask, request, jsonify
 
-BOT_TOKEN     = "MTUwNTgwMzQ5OTUwODg2MzAxNg.GjfC47.rSeM3AJF1z6NrGb9sBDYcJ0zM6d41ycRLZl8nI"
-GUILD_ID      = 1355059396249649313
-VC_CHANNEL_ID = 1380763708074233929
-SECRET_KEY    = "MUKAM-SECRET-2026"
+BOT_TOKEN     = os.environ.get("BOT_TOKEN")
+GUILD_ID      = int(os.environ.get("GUILD_ID"))
+VC_CHANNEL_ID = int(os.environ.get("VC_CHANNEL_ID"))
+SECRET_KEY    = os.environ.get("SECRET_KEY")
 
 app_flask = Flask(__name__)
 bot = discord.Client(intents=discord.Intents.all())
